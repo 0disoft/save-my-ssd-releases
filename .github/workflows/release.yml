@@ -1,0 +1,22 @@
+name: Publish downloads
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          cd dist
+          sha256sum --check SHA256SUMS
+          name="save-my-ssd-${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --latest --title "Save My SSD $GITHUB_REF_NAME" --notes "Windows x64 · Linux x86_64 | [Installation](https://github.com/0disoft/save-my-ssd-releases#readme)" SaveMySSD-Setup.exe save-my-ssd-linux-amd64 "$name-chrome.zip" "$name-firefox.xpi" SHA256SUMS
