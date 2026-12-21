@@ -1,34 +1,43 @@
 # Save My SSD
 
-Windows x64 · Linux x86-64 | [최신 배포 파일](https://github.com/0disoft/save-my-ssd-releases/releases/latest)
+[English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [Français](README.fr.md)
 
-웹사이트의 저장 요청을 진단하는 브라우저 확장입니다. Chrome에서 지원하는 일부 입력창의 초안 저장 간격도 조절할 수 있습니다. Firefox는 진단을 지원합니다. 통계는 실제 SSD 쓰기량과 다를 수 있습니다.
+Windows x64 · Linux x86-64 | [Latest release](https://github.com/0disoft/save-my-ssd-releases/releases/latest)
 
-## 설치
+A browser extension that diagnoses website storage writes. On Chrome, it can also throttle draft-save intervals for supported text inputs. Firefox supports diagnostics. Reported statistics may differ from actual SSD write volume.
 
-Firefox와 이 설치기가 연 Chrome for Testing을 닫고 일반 사용자로 실행하세요. GitHub 로그인이나 개발 도구가 필요 없습니다. 브라우저 다운로드를 위해 인터넷 연결과 여유 공간이 필요합니다.
+## Installation
 
-**Windows** · [SaveMySSD-Setup.exe](https://github.com/0disoft/save-my-ssd-releases/releases/latest/download/SaveMySSD-Setup.exe)를 실행하거나 PowerShell에서 아래 명령을 실행하세요. 설치 EXE에는 Windows 코드 서명이 없습니다.
+Close Firefox and any Chrome for Testing window opened by this installer, then run as a regular user. No GitHub sign-in or developer tools are required. An internet connection and free disk space are needed to download the browser.
+
+**Windows** · Run [SaveMySSD-Setup.exe](https://github.com/0disoft/save-my-ssd-releases/releases/latest/download/SaveMySSD-Setup.exe) or execute the command below in PowerShell. The installer EXE is not signed with a Windows code-signing certificate.
 
 ```powershell
 $f=Join-Path $env:TEMP ("sms-"+[guid]::NewGuid()+".exe"); Invoke-WebRequest -UseBasicParsing https://github.com/0disoft/save-my-ssd-releases/releases/latest/download/SaveMySSD-Setup.exe -OutFile $f -ErrorAction Stop; & $f
 ```
 
-**Linux** · systemd 사용자 세션이 있는 x86-64 데스크톱용입니다. 기본 데스크톱 라이브러리와 tar, xz를 사용합니다. Ubuntu에서는 누락된 NSS·NSPR·ALSA 라이브러리를 APT로 사용자 폴더에 받을 수 있습니다.
+**Linux** · For x86-64 desktops with a systemd user session. Uses standard desktop libraries along with `tar` and `xz`. On Ubuntu, missing NSS, NSPR, and ALSA libraries can be fetched via APT into a user directory.
 
 ```sh
 f=$(mktemp) && curl -fL https://github.com/0disoft/save-my-ssd-releases/releases/latest/download/save-my-ssd-linux-amd64 -o "$f" && chmod +x "$f" && "$f"
 ```
 
-- 기본 모드는 Google Chrome for Testing 전용 프로필에서 개발자 모드를 켜고 확장을 로드합니다. 일반 Chrome의 로그인과 설정은 가져오지 않습니다. 이후 Windows 바탕 화면 또는 Linux 앱 메뉴의 Save My SSD 바로가기를 사용하세요.
-- 설치된 일반 Google Chrome의 Default 프로필에 설치하려면 최초 실행에 `-regular`를 붙이세요. 처음에 직접 개발자 모드를 켜고 압축해제된 확장 로드로 표시된 경로를 선택해야 합니다.
-- Firefox는 Mozilla 서명 XPI를 설치합니다. 설치된 Firefox의 기본 프로필을 하나로 찾을 수 있으면 사용합니다. 없거나 여러 개면 전용 프로필을 만들며, 필요한 경우 Mozilla에서 Firefox를 받습니다. Windows 설치 과정에서 관리자 승인이 필요할 수 있습니다.
-- `-isolated`는 Firefox도 별도 프로필을 사용하고, `-no-open`은 설치 후 창을 열지 않습니다. 사이트 접근과 자동 조정은 확장 팝업에서 직접 허용하세요.
+- **Default mode**: Enables developer mode and loads the extension in a dedicated Google Chrome for Testing profile. Logins and settings from regular Chrome are not imported. Afterward, launch it via the **Save My SSD** shortcut on the Windows desktop or in the Linux application menu.
+- **Regular Chrome (`-regular`)**: Pass `-regular` on the first run to install into the `Default` profile of an existing Google Chrome installation. On first setup, enable developer mode manually and select the displayed path using **Load unpacked**.
+- **Firefox**: Installs the Mozilla-signed XPI. If a single default Firefox profile is found, it is reused; otherwise a dedicated profile is created, downloading Firefox from Mozilla if needed. Administrator approval may be required during Windows installation.
+- **Additional flags**: `-isolated` also uses a separate profile for Firefox, and `-no-open` skips opening a browser window after installation. Grant site access and enable automatic throttling directly in the extension popup.
 
-## 자동 업데이트
+## Automatic Updates
 
-Windows 작업 스케줄러 또는 Linux 사용자 타이머가 30분 주기로 공개 릴리스를 확인합니다. Chrome for Testing과 Firefox는 창을 닫은 상태에서 확장을 업데이트합니다. 일반 Chrome은 실행 중에 적용합니다. 이전 설치기가 만든 작업이 있다면 중복되지 않도록 중지하세요.
+Windows Task Scheduler or a systemd user timer on Linux checks public releases every 30 minutes. Chrome for Testing and Firefox update the extension while their windows are closed; regular Chrome applies updates while running. Stop any task created by an older installer to avoid duplicate checks.
 
-설치된 실행 파일은 Windows의 `%LOCALAPPDATA%\SaveMySSD\Public\save-my-ssd.exe`, Linux의 `~/.local/share/save-my-ssd/save-my-ssd`입니다. 같은 폴더의 `updates.log`에서 결과를 확인하세요. `-update`로 즉시 검사하고 `-stop`으로 업데이트와 바로가기를 제거합니다. 브라우저와 프로필은 삭제하지 않습니다. 전용 격리 설치의 경우 `-isolated`도 함께 사용하세요.
+| Platform | Installed executable |
+|---|---|
+| Windows | `%LOCALAPPDATA%\SaveMySSD\Public\save-my-ssd.exe` |
+| Linux | `~/.local/share/save-my-ssd/save-my-ssd` |
 
-GitHub에서 설치 파일과 확장을, Google과 Mozilla에서 필요한 브라우저를 받습니다. 설정 및 관측 통계는 이 기기에 저장됩니다. 이 저장소는 배포 전용이며 원본 개발 소스와 서명 키는 포함하지 않습니다.
+Check `updates.log` in the same directory for update results. Pass `-update` to check immediately, or `-stop` to remove the update task and shortcuts without deleting browsers or profiles. For isolated installations, pass `-isolated` together with these flags.
+
+## Privacy and Scope
+
+Installers and extensions are downloaded from GitHub; required browsers are downloaded from Google and Mozilla. Settings and observed statistics are stored locally on the device. This repository is for binary distribution only and does not include the original source code or signing keys.
