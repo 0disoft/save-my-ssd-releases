@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [Français](README.fr.md)
 
-Windows x64 · Linux x86-64 | [Latest release](https://github.com/0disoft/save-my-ssd-releases/releases/latest)
+Windows x64 · Linux x86-64 | [Latest release](https://github.com/0disoft/save-my-ssd-releases/releases/latest) · [Source code](https://github.com/0disoft/save-my-ssd) · [GPL-3.0-only](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
 
 A browser extension that diagnoses website storage writes. On Chrome, it can also throttle draft-save intervals for supported text inputs. Firefox supports diagnostics. Reported statistics may differ from actual SSD write volume.
 

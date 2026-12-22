@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [Français](README.fr.md)
 
-Windows x64 · Linux x86-64 | [Última versión](https://github.com/0disoft/save-my-ssd-releases/releases/latest)
+Windows x64 · Linux x86-64 | [Última versión](https://github.com/0disoft/save-my-ssd-releases/releases/latest) · [Código fuente](https://github.com/0disoft/save-my-ssd) · [GPL-3.0-only](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
 
 Extensión de navegador que diagnostica las escrituras de almacenamiento de los sitios web. En Chrome también permite ajustar el intervalo de autoguardado de borradores en campos de texto compatibles. Firefox admite diagnóstico. Las estadísticas pueden diferir del volumen real de escritura en el SSD.
 

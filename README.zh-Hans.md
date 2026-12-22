@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [Français](README.fr.md)
 
-Windows x64 · Linux x86-64 | [最新发布](https://github.com/0disoft/save-my-ssd-releases/releases/latest)
+Windows x64 · Linux x86-64 | [最新发布](https://github.com/0disoft/save-my-ssd-releases/releases/latest) · [源代码](https://github.com/0disoft/save-my-ssd) · [GPL-3.0-only](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
 
 用于诊断网站存储写入请求的浏览器扩展。在 Chrome 上，还可以调节部分受支持输入框的草稿保存间隔。Firefox 支持诊断功能。统计数据可能与实际 SSD 写入量不同。
 

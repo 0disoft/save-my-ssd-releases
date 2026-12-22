@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [Français](README.fr.md)
 
-Windows x64 · Linux x86-64 | [नवीनतम रिलीज़](https://github.com/0disoft/save-my-ssd-releases/releases/latest)
+Windows x64 · Linux x86-64 | [नवीनतम रिलीज़](https://github.com/0disoft/save-my-ssd-releases/releases/latest) · [स्रोत कोड](https://github.com/0disoft/save-my-ssd) · [GPL-3.0-only](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
 
 एक ब्राउज़र एक्सटेंशन जो वेबसाइट के स्टोरेज राइट अनुरोधों की जाँच करता है। Chrome पर यह कुछ समर्थित इनपुट फ़ील्ड के ड्राफ़्ट सेव अंतराल को भी नियंत्रित कर सकता है। Firefox जाँच (डायग्नोस्टिक्स) का समर्थन करता है। दिखाए गए आँकड़े वास्तविक SSD राइट मात्रा से भिन्न हो सकते हैं।
 

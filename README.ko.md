@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [Français](README.fr.md)
 
-Windows x64 · Linux x86-64 | [최신 배포 파일](https://github.com/0disoft/save-my-ssd-releases/releases/latest)
+Windows x64 · Linux x86-64 | [최신 배포 파일](https://github.com/0disoft/save-my-ssd-releases/releases/latest) · [소스 코드](https://github.com/0disoft/save-my-ssd) · [GPL-3.0-only](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
 
 웹사이트의 저장 요청을 진단하는 브라우저 확장입니다. Chrome에서 지원하는 일부 입력창의 초안 저장 간격도 조절할 수 있습니다. Firefox는 진단을 지원합니다. 통계는 실제 SSD 쓰기량과 다를 수 있습니다.
 

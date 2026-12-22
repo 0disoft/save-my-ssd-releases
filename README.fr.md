@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [Français](README.fr.md)
 
-Windows x64 · Linux x86-64 | [Dernière version](https://github.com/0disoft/save-my-ssd-releases/releases/latest)
+Windows x64 · Linux x86-64 | [Dernière version](https://github.com/0disoft/save-my-ssd-releases/releases/latest) · [Code source](https://github.com/0disoft/save-my-ssd) · [GPL-3.0-only](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
 
 Extension de navigateur qui diagnostique les écritures de stockage des sites web. Sur Chrome, elle peut aussi espacer la sauvegarde automatique des brouillons dans les champs de saisie pris en charge. Firefox prend en charge le diagnostic. Les statistiques peuvent différer du volume réel d’écriture sur le SSD.
 
